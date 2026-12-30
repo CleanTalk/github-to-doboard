@@ -31,7 +31,7 @@ DoBoard is a CleanTalk project management tool that helps teams organize their w
     cp .config.example .config
     ```
 
-4. Edit the `.config` file with your DoBoard and Telegram Bot API credentials.
+4. Edit the `.config` file with your DoBoard and Telegram Bot API credentials, and set `GITHUB_WEBHOOK_SECRET` to the webhook secret configured in GitHub.
 
 ## Usage
 
@@ -80,7 +80,9 @@ DOBOARD_PASSWORD=""
 DOBOARD_COMPANY_ID=0
 DOBOARD_PROJECT_ID=0
 DOBOARD_AUTHOR_ID=0
+GITHUB_WEBHOOK_SECRET=""
 ```
+The webhook rejects requests without a valid `X-Hub-Signature-256` HMAC-SHA256 signature. Use the same secret in the GitHub webhook settings and in `.config`.
 Optionally, you can add the following environment variables to enable Telegram notifications:
 ```ini
 TG_BOT_API_KEY=""

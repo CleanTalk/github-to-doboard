@@ -18,4 +18,17 @@ class Utils
 
         return $_ENV[$key];
     }
+
+    /**
+     * @param string $payload
+     * @param string $signature
+     * @param string $secret
+     * @return bool
+     */
+    public static function validateGitHubSignature($payload, $signature, $secret)
+    {
+        $expected_signature = 'sha256=' . hash_hmac('sha256', $payload, $secret);
+
+        return hash_equals($expected_signature, $signature);
+    }
 }
